@@ -9,7 +9,8 @@ Data sources for the videos: ESPN golf (tournament fields, leaderboards, results
 | What | Where | Until then |
 | --- | --- | --- |
 | Google Analytics 4 measurement ID | `GA_MEASUREMENT_ID` in `scripts/build.py` (currently `G-XXXXXXXXXX`) | no analytics snippet is written |
-| YouTube channel id, URL and subscribe URL | `channel.id`, `channel.url`, `channel.subscribeUrl` in `data/videos.json` (subscribe URL must end with `?sub_confirmation=1`) | YouTube / Subscribe buttons are hidden |
+
+The YouTube channel is set in `data/videos.json`: id `UC5Bw3epZnOQ9EZyzsdVxO_A`, url `https://www.youtube.com/@golfinthenumbers`, and a subscribe url with `?sub_confirmation=1`. The header, home page, About page, and footer link to it.
 
 After any change, run `python3 scripts/build.py` and commit the result.
 
