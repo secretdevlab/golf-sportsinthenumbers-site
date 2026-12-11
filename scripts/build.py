@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "videos.json"
 SITE = "https://golf.sportsinthenumbers.com"
+HUB = "https://sportsinthenumbers.com"
 # One measurement ID for every page. scripts/build.py injects the snippet.
 # PLACEHOLDER: replace with the Golf In The Numbers GA4 measurement ID (G-XXXXXXXXXX).
 # While it is still the placeholder, no analytics snippet is written.
@@ -199,6 +200,7 @@ def header(prefix: str, channel: dict, current: str) -> str:
     <nav class="nav" aria-label="Primary">
       {nav(home, "Home", "home")}
       {nav(about, "About", "about")}
+      <a href="{esc(HUB)}">All Sports</a>
       {subscribe_btn(channel, "btn")}
     </nav>
   </div>
@@ -212,6 +214,7 @@ def footer(prefix: str, channel: dict) -> str:
     <div>
       <p class="footer-name">Golf In The Numbers</p>
       <p class="disclosure">{esc(DISCLOSURE)}</p>
+      <p class="network"><a href="{esc(HUB)}">Part of the Sports In The Numbers network</a></p>
     </div>
     <div>
       <nav class="footer-links" aria-label="Footer">

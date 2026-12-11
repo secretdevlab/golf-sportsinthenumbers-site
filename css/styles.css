@@ -685,6 +685,14 @@ h3 {
   max-width: 75ch;
 }
 
+.network {
+  margin: 0.75rem 0 0;
+}
+
+.network a {
+  font-weight: 600;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
