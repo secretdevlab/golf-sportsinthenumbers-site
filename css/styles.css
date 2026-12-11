@@ -247,6 +247,7 @@ a:hover {
 
 .nav .btn {
   font-size: 1.05rem;
+  color: var(--ink);
 }
 
 .hero {

@@ -1,11 +1,10 @@
 {
   "channel": {
     "name": "Golf In The Numbers",
-    "id": "",
-    "url": "",
-    "subscribeUrl": ""
+    "id": "UC5Bw3epZnOQ9EZyzsdVxO_A",
+    "url": "https://www.youtube.com/@golfinthenumbers",
+    "subscribeUrl": "https://www.youtube.com/@golfinthenumbers?sub_confirmation=1"
   },
-  "_note": "PLACEHOLDER: fill in channel.id, channel.url (https://www.youtube.com/channel/UC... or /@handle) and channel.subscribeUrl (url + ?sub_confirmation=1) once the YouTube channel exists, then run scripts/build.py.",
   "excluded": [],
   "videos": []
 }

@@ -57,8 +57,7 @@ def fmt_date(iso: str) -> str:
 def load() -> dict:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     channel = data["channel"]
-    # url / subscribeUrl stay empty until the YouTube channel URL is known.
-    # While empty, the YouTube and Subscribe buttons are not rendered.
+    # Empty url / subscribeUrl hides the YouTube and Subscribe buttons.
     if channel.get("subscribeUrl") and "sub_confirmation=1" not in channel["subscribeUrl"]:
         raise SystemExit("channel.subscribeUrl must include sub_confirmation=1")
     excluded = {item["id"] for item in data.get("excluded", [])}
@@ -153,16 +152,26 @@ def head(prefix: str, title: str, description: str, canonical_path: str, extra: 
 #   assets/mark.png    transparent PNG, header symbol (optional)
 #   assets/logo.png    transparent PNG, About page wordmark (optional; also the header fallback)
 #   assets/banner.jpg  home page hero image (optional; falls back to a typeset hero)
+def _class_attr(cls: str) -> str:
+    return f' class="{cls}"' if cls else ""
+
+
 def subscribe_btn(channel: dict, cls: str, label: str = "Subscribe") -> str:
     if not channel.get("subscribeUrl"):
         return ""
-    return f'<a class="{cls}" href="{esc(channel["subscribeUrl"])}" rel="noopener noreferrer">{label}</a>'
+    return (
+        f'<a{_class_attr(cls)} href="{esc(channel["subscribeUrl"])}" '
+        f'rel="noopener noreferrer">{label}</a>'
+    )
 
 
 def watch_btn(channel: dict, cls: str, label: str) -> str:
     if not channel.get("url"):
         return ""
-    return f'<a class="{cls}" href="{esc(channel["url"])}" rel="noopener noreferrer">{label}</a>'
+    return (
+        f'<a{_class_attr(cls)} href="{esc(channel["url"])}" '
+        f'rel="noopener noreferrer">{label}</a>'
+    )
 
 
 def has_asset(name: str) -> bool:
